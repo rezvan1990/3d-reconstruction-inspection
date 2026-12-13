@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pipes reconstruction</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0e1116; color: #e7e5e4; font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+  #view { position: fixed; inset: 0; }
+  #panel {
+    position: fixed; left: 20px; top: 18px; width: min(360px, calc(100% - 40px));
+    background: rgba(14, 17, 22, 0.82); border: 1px solid #3f3a34; padding: 16px 18px 14px;
+    backdrop-filter: blur(8px);
+  }
+  h1 { font-size: 20px; font-weight: 500; margin: 0 0 6px; letter-spacing: 0.01em; }
+  p { margin: 0; font-size: 13px; line-height: 1.45; color: #d6d3d1; }
+  button {
+    margin-top: 12px; background: #134e4a; color: white; border: 0; padding: 8px 12px;
+    font: inherit; font-size: 14px; cursor: pointer;
+  }
+  button.second { background: #44403c; margin-left: 8px; }
+  #legend { margin-top: 12px; height: 12px; background: linear-gradient(90deg, #1d4ed8, #e7e5e4, #b91c1c); display: none; }
+  #scale { display: none; justify-content: space-between; font-size: 11px; color: #a8a29e; margin-top: 4px; }
+  #status { margin-top: 10px; font-size: 12px; color: #a8a29e; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>ETH3D pipes</h1>
+  <p>Calibrated plane-sweep. Drag to orbit, scroll to zoom. Deviation is the signed distance to the laser surface, in millimetres. Blue is inside the reference, red is outside.</p>
+  <button id="geo" type="button">Photo color</button>
+  <button id="heat" class="second" type="button">Deviation</button>
+  <div id="legend"></div>
+  <div id="scale"><span id="lo"></span><span>0</span><span id="hi"></span></div>
+  <div id="status">Loading the point cloud…</div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { PLYLoader } from "three/addons/loaders/PLYLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const status = document.getElementById("status");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x0e1116);
+document.getElementById("view").appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.01, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+const loader = new PLYLoader();
+loader.setCustomPropertyNameMapping({ deviation: ["deviation"] });
+const url = new URL("../assets/reconstruction.ply", import.meta.url);
+
+let photo = null;
+let cloud = null;
+let limit = 0.05;
+
+function heatColor(value) {
+  const t = Math.max(-1, Math.min(1, value / limit));
+  const color = new THREE.Color();
+  if (t >= 0) color.setRGB(0.92, 0.92 - 0.7 * t, 0.92 - 0.75 * t);
+  else color.setRGB(0.92 + 0.55 * t, 0.92 + 0.55 * t, 0.92 - 0.2 * t);
+  return color;
+}
+
+loader.load(url.href, (geometry) => {
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  const center = box.getCenter(new THREE.Vector3());
+  geometry.translate(-center.x, -center.y, -center.z);
+  const size = box.getSize(new THREE.Vector3()).length();
+  photo = geometry.getAttribute("color").clone();
+  const deviation = geometry.getAttribute("deviation");
+  const abs = [];
+  if (deviation) {
+    for (let i = 0; i < deviation.count; i++) abs.push(Math.abs(deviation.getX(i)));
+    abs.sort((a, b) => a - b);
+    limit = abs[Math.floor(abs.length * 0.95)] || 0.05;
+    document.getElementById("lo").textContent = (-limit * 1000).toFixed(0) + " mm";
+    document.getElementById("hi").textContent = (limit * 1000).toFixed(0) + " mm";
+  }
+  const material = new THREE.PointsMaterial({ size: size * 0.004, vertexColors: true, sizeAttenuation: true });
+  cloud = new THREE.Points(geometry, material);
+  scene.add(cloud);
+  camera.position.set(0, size * 0.15, size * 0.9);
+  controls.target.set(0, 0, 0);
+  status.textContent = geometry.getAttribute("position").count.toLocaleString() + " points";
+}, undefined, (error) => {
+  status.textContent = "Could not load ../assets/reconstruction.ply. Serve the repo root: python -m http.server";
+  console.error(error);
+});
+
+function showPhoto() {
+  if (!cloud || !photo) return;
+  cloud.geometry.setAttribute("color", photo);
+  document.getElementById("legend").style.display = "none";
+  document.getElementById("scale").style.display = "none";
+}
+
+function showHeat() {
+  if (!cloud) return;
+  const deviation = cloud.geometry.getAttribute("deviation");
+  if (!deviation) return;
+  const colors = new Float32Array(deviation.count * 3);
+  const scratch = new THREE.Color();
+  for (let i = 0; i < deviation.count; i++) {
+    const value = deviation.getX(i);
+    const t = Math.max(-1, Math.min(1, value / limit));
+    if (t >= 0) scratch.setRGB(0.93, 0.91 - 0.72 * t, 0.88 - 0.7 * t);
+    else scratch.setRGB(0.90 + 0.55 * t, 0.91 + 0.45 * t, 0.95);
+    colors[i * 3] = scratch.r;
+    colors[i * 3 + 1] = scratch.g;
+    colors[i * 3 + 2] = scratch.b;
+  }
+  cloud.geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  document.getElementById("legend").style.display = "block";
+  document.getElementById("scale").style.display = "flex";
+}
+
+document.getElementById("geo").onclick = showPhoto;
+document.getElementById("heat").onclick = showHeat;
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+(function tick() {
+  requestAnimationFrame(tick);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

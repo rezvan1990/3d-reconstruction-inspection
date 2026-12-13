@@ -1,0 +1,3093 @@
+{
+  "plate_mm": "120 x 80 x 10 with an 8 mm radius boss",
+  "noise_mm": 0.15,
+  "pose": "uniform axis, rotation within \u00b120 deg, translation within \u00b112 mm",
+  "n_trials": 70,
+  "median_seconds": 1.1998,
+  "mean_seconds": 1.2052942857142857,
+  "summary": [
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "1.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "2.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 2,
+          "trials": 5,
+          "hit_rate": 0.4,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "1.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "2.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "4.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "1.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "2.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        },
+        "4.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 1
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "1.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "2.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "1.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "2.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "4.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 5,
+          "trials": 5,
+          "hit_rate": 1.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 2,
+          "trials": 5,
+          "hit_rate": 0.4,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "1.0": {
+          "hits": 2,
+          "trials": 5,
+          "hit_rate": 0.4,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "2.0": {
+          "hits": 1,
+          "trials": 5,
+          "hit_rate": 0.2,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 0,
+          "registration_within_2deg": 2
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "1.0": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "2.0": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        },
+        "4.0": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 4
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 4,
+          "trials": 5,
+          "hit_rate": 0.8,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 3,
+          "trials": 5,
+          "hit_rate": 0.6,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 3,
+          "trials": 5,
+          "hit_rate": 0.6,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 3,
+          "trials": 5,
+          "hit_rate": 0.6,
+          "false_alarms": 0,
+          "registration_within_2deg": 3
+        }
+      }
+    },
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "n": 5,
+      "by_tolerance_mm": {
+        "0.5": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 2,
+          "registration_within_2deg": 3
+        },
+        "1.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 2,
+          "registration_within_2deg": 3
+        },
+        "2.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 2,
+          "registration_within_2deg": 3
+        },
+        "4.0": {
+          "hits": 0,
+          "trials": 5,
+          "hit_rate": 0.0,
+          "false_alarms": 2,
+          "registration_within_2deg": 3
+        }
+      }
+    }
+  ],
+  "trials": [
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "radius_mm": 0.0,
+      "depth_mm": 0.0,
+      "seed_index": 0,
+      "seconds": 1.2027,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0675,
+      "registration_rmse_mm": 1.2576,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0005510147855634127,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "radius_mm": 0.0,
+      "depth_mm": 0.0,
+      "seed_index": 1,
+      "seconds": 1.2062,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9794,
+      "registration_rmse_mm": 1.4337,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.025897694921480394,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        }
+      }
+    },
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "radius_mm": 0.0,
+      "depth_mm": 0.0,
+      "seed_index": 2,
+      "seconds": 1.2163,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9542,
+      "registration_rmse_mm": 1.4479,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.029571126825236476,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": true
+        }
+      }
+    },
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "radius_mm": 0.0,
+      "depth_mm": 0.0,
+      "seed_index": 3,
+      "seconds": 1.212,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0061,
+      "registration_rmse_mm": 1.2468,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0009183579759390211,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "clean",
+      "size_mm": 0.0,
+      "radius_mm": 0.0,
+      "depth_mm": 0.0,
+      "seed_index": 4,
+      "seconds": 1.1907,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0672,
+      "registration_rmse_mm": 1.2659,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0008265221783451189,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 0,
+      "seconds": 1.1916,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0399,
+      "registration_rmse_mm": 1.2442,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0015612085590963358,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 1,
+      "seconds": 1.3559,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0785,
+      "registration_rmse_mm": 1.2515,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0013775369639085315,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 2,
+      "seconds": 1.1982,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9803,
+      "registration_rmse_mm": 1.4539,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.026265038111856,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 3,
+      "seconds": 1.1976,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0316,
+      "registration_rmse_mm": 1.2757,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0011020295711268253,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 4,
+      "seconds": 1.2047,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9767,
+      "registration_rmse_mm": 1.4025,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0261732023142621,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 0,
+      "seconds": 1.1974,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0462,
+      "registration_rmse_mm": 1.2528,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0011938653687207272,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 1,
+      "seconds": 1.2121,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9753,
+      "registration_rmse_mm": 1.4333,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03324455872899256,
+          "n_clusters": 3,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02011203967306456,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 2,
+      "seconds": 1.2075,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9901,
+      "registration_rmse_mm": 1.4431,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03205069336027183,
+          "n_clusters": 3,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020203875470658463,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 3,
+      "seconds": 1.1981,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0509,
+      "registration_rmse_mm": 1.2566,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.00174488015428414,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 4,
+      "seconds": 1.2089,
+      "registration_ok": true,
+      "rotation_error_deg": 0.034,
+      "registration_rmse_mm": 1.2619,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0014693727615024336,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 0,
+      "seconds": 1.1905,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9676,
+      "registration_rmse_mm": 1.442,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.039673064560565706,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020663054458627973,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01708145835246579,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 1,
+      "seconds": 1.1851,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9799,
+      "registration_rmse_mm": 1.4245,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.033428230324180366,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020754890256221875,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01708145835246579,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 2,
+      "seconds": 1.2102,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0809,
+      "registration_rmse_mm": 1.257,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.00174488015428414,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0006428505831573147,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 3,
+      "seconds": 1.1829,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9689,
+      "registration_rmse_mm": 1.4034,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.02736706768298283,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02057121866103407,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 4,
+      "seconds": 1.1956,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9637,
+      "registration_rmse_mm": 1.4289,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.02791808246854624,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020754890256221875,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01708145835246579,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 0,
+      "seconds": 1.2034,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9306,
+      "registration_rmse_mm": 1.4356,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.034346588300119385,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.024520157957571863,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.019377353292313344,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 1,
+      "seconds": 1.2018,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0815,
+      "registration_rmse_mm": 1.2595,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.006428505831573147,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004224446689319497,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0022958949398475524,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 2,
+      "seconds": 1.2534,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0616,
+      "registration_rmse_mm": 1.2806,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.007071356414730462,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004499954082101203,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0024795665350353566,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 3,
+      "seconds": 1.2131,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0711,
+      "registration_rmse_mm": 1.2757,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.006704013224354853,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004408118284507301,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0025714023326292587,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 4,
+      "seconds": 1.1872,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9586,
+      "registration_rmse_mm": 1.4657,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03186702176508403,
+          "n_clusters": 3,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02442832215997796,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01965286068509505,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 0,
+      "seconds": 1.209,
+      "registration_ok": true,
+      "rotation_error_deg": 179.896,
+      "registration_rmse_mm": 1.496,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0567545229130315,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.04325466066672789,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.03443842409771329,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.018918174304343834,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 1,
+      "seconds": 1.1939,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9231,
+      "registration_rmse_mm": 1.5196,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05510147855634126,
+          "n_clusters": 3,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.043438332261915694,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.033979245109743775,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.019010010101937737,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 2,
+      "seconds": 1.2016,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0202,
+      "registration_rmse_mm": 1.3706,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.02892827624207916,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.023326292588851133,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017724308935623104,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.005418312058040224,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 3,
+      "seconds": 1.2724,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9818,
+      "registration_rmse_mm": 1.4935,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05794838828175223,
+          "n_clusters": 4,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.043346496464321795,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.03416291670493158,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01919368169712554,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "dent",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 4,
+      "seconds": 1.2078,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0476,
+      "registration_rmse_mm": 1.3543,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.029479291027642573,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02314262099366333,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017265129947653595,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.005050968867664616,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 0,
+      "seconds": 1.199,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9956,
+      "registration_rmse_mm": 1.446,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03609146845440352,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 1,
+      "seconds": 1.2189,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9818,
+      "registration_rmse_mm": 1.4192,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.026265038111856,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 2,
+      "seconds": 1.2078,
+      "registration_ok": true,
+      "rotation_error_deg": 0.047,
+      "registration_rmse_mm": 1.2678,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0011938653687207272,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 3,
+      "seconds": 1.1988,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9801,
+      "registration_rmse_mm": 1.4189,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.027183396087795023,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 0.5,
+      "radius_mm": 4.0,
+      "depth_mm": 0.5,
+      "seed_index": 4,
+      "seconds": 1.2155,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9725,
+      "registration_rmse_mm": 1.4318,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03572412526402792,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020020203875470658,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 0,
+      "seconds": 1.1972,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0522,
+      "registration_rmse_mm": 1.2638,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0014693727615024336,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 1,
+      "seconds": 1.1998,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9288,
+      "registration_rmse_mm": 1.3996,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.030673156396363303,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02011203967306456,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 2,
+      "seconds": 1.1915,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0176,
+      "registration_rmse_mm": 1.2638,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0013775369639085315,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 3,
+      "seconds": 1.1931,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0687,
+      "registration_rmse_mm": 1.2511,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0016530443566902379,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 1.0,
+      "radius_mm": 4.0,
+      "depth_mm": 1.0,
+      "seed_index": 4,
+      "seconds": 1.1986,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0215,
+      "registration_rmse_mm": 1.2423,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0016530443566902379,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 0,
+      "seconds": 1.2022,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0436,
+      "registration_rmse_mm": 1.2589,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0024795665350353566,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0006428505831573147,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 1,
+      "seconds": 1.2014,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9948,
+      "registration_rmse_mm": 1.4237,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.027734410873358435,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020754890256221875,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 2,
+      "seconds": 1.1986,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9766,
+      "registration_rmse_mm": 1.4204,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.033887409312149876,
+          "n_clusters": 5,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02057121866103407,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.016989622554871887,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 3,
+      "seconds": 1.2027,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0363,
+      "registration_rmse_mm": 1.2539,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0024795665350353566,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0007346863807512168,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 2.0,
+      "radius_mm": 4.4,
+      "depth_mm": 2.0,
+      "seed_index": 4,
+      "seconds": 1.2038,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9702,
+      "registration_rmse_mm": 1.429,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.035907796859215725,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.020754890256221875,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01708145835246579,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 0,
+      "seconds": 1.2093,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0213,
+      "registration_rmse_mm": 1.2599,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.0066121774267609516,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004224446689319497,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0023877307374414545,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0001836715951878042,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 1,
+      "seconds": 1.1965,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0892,
+      "registration_rmse_mm": 1.254,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.006704013224354853,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004316282486913399,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0022958949398475524,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 2,
+      "seconds": 1.1972,
+      "registration_ok": true,
+      "rotation_error_deg": 179.981,
+      "registration_rmse_mm": 1.4387,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.04325466066672789,
+          "n_clusters": 5,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.02442832215997796,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.019469189089907246,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 3,
+      "seconds": 1.1985,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9811,
+      "registration_rmse_mm": 1.4214,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03544861787124621,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.024336486362384058,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.019744696482688954,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 4.0,
+      "radius_mm": 8.8,
+      "depth_mm": 4.0,
+      "seed_index": 4,
+      "seconds": 1.1998,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0645,
+      "registration_rmse_mm": 1.2878,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.00743869960510607,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.004316282486913399,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0024795665350353566,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 0,
+      "seconds": 1.2084,
+      "registration_ok": true,
+      "rotation_error_deg": 0.1063,
+      "registration_rmse_mm": 1.4326,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.029295619432454772,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.022958949398475526,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017356965745247498,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.009826430342547526,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 1,
+      "seconds": 1.1958,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9351,
+      "registration_rmse_mm": 1.5855,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05317292680686932,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.042611810083570574,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.033887409312149876,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.023509964184038938,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 2,
+      "seconds": 1.2047,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0385,
+      "registration_rmse_mm": 1.415,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.02837726145651575,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.023509964184038938,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017724308935623104,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.009734594544953623,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 3,
+      "seconds": 1.1893,
+      "registration_ok": true,
+      "rotation_error_deg": 0.1249,
+      "registration_rmse_mm": 1.3847,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.028560933051703555,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.022867113600881624,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.01662227936449628,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.009734594544953623,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "bump",
+      "size_mm": 8.0,
+      "radius_mm": 17.6,
+      "depth_mm": 8.0,
+      "seed_index": 4,
+      "seconds": 1.1958,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9605,
+      "registration_rmse_mm": 1.5708,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05932592524566076,
+          "n_clusters": 5,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.04242813848838277,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.034254752502525486,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.023326292588851133,
+          "n_clusters": 2,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "radius_mm": 4.0,
+      "depth_mm": 0.0,
+      "seed_index": 0,
+      "seconds": 1.2434,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0283,
+      "registration_rmse_mm": 1.2521,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.019469189089907246,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0022040591422536507,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0009183579759390211,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 9.18357975939021e-05,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "radius_mm": 4.0,
+      "depth_mm": 0.0,
+      "seed_index": 1,
+      "seconds": 1.2371,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9784,
+      "registration_rmse_mm": 1.4573,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.5402699972449261,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.022867113600881624,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017632473138029205,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "radius_mm": 4.0,
+      "depth_mm": 0.0,
+      "seed_index": 2,
+      "seconds": 1.2022,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0184,
+      "registration_rmse_mm": 1.2575,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.019377353292313344,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0018367159518780421,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0007346863807512168,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.0,
+          "n_clusters": 0,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "radius_mm": 4.0,
+      "depth_mm": 0.0,
+      "seed_index": 3,
+      "seconds": 1.1991,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9589,
+      "registration_rmse_mm": 1.4276,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.130406832583341,
+          "n_clusters": 3,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0218569198273487,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017632473138029205,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01395904123427312,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 4.0,
+      "radius_mm": 4.0,
+      "depth_mm": 0.0,
+      "seed_index": 4,
+      "seconds": 1.1826,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9702,
+      "registration_rmse_mm": 1.4531,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.12893745982183855,
+          "n_clusters": 3,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.022407934612912114,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.017724308935623104,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.014050877031867021,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "radius_mm": 8.0,
+      "depth_mm": 0.0,
+      "seed_index": 0,
+      "seconds": 1.2151,
+      "registration_ok": true,
+      "rotation_error_deg": 0.1101,
+      "registration_rmse_mm": 1.2739,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.03903021397740839,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.008265221783451189,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.005418312058040224,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.002755073927817063,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "radius_mm": 8.0,
+      "depth_mm": 0.0,
+      "seed_index": 1,
+      "seconds": 1.1883,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0172,
+      "registration_rmse_mm": 1.248,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.019744696482688954,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.008173385985857286,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.005418312058040224,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.002663238130223161,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "radius_mm": 8.0,
+      "depth_mm": 0.0,
+      "seed_index": 2,
+      "seconds": 1.1902,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0291,
+      "registration_rmse_mm": 1.2688,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.018642666911562127,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.00789787859307558,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.00523464046285242,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.002755073927817063,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "radius_mm": 8.0,
+      "depth_mm": 0.0,
+      "seed_index": 3,
+      "seconds": 1.2016,
+      "registration_ok": true,
+      "rotation_error_deg": 0.014,
+      "registration_rmse_mm": 1.2509,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.021489576636973092,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.00789787859307558,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.0051428046652585175,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.002663238130223161,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 8.0,
+      "radius_mm": 8.0,
+      "depth_mm": 0.0,
+      "seed_index": 4,
+      "seconds": 1.1893,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9906,
+      "registration_rmse_mm": 1.4535,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.1309578473689044,
+          "n_clusters": 4,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.028285425658921847,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.022499770410506017,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.01662227936449628,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "radius_mm": 16.0,
+      "depth_mm": 0.0,
+      "seed_index": 0,
+      "seconds": 1.1906,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0984,
+      "registration_rmse_mm": 1.2672,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05354026999724493,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.033060887133804756,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.02736706768298283,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.02093856185140968,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "radius_mm": 16.0,
+      "depth_mm": 0.0,
+      "seed_index": 1,
+      "seconds": 1.1826,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9972,
+      "registration_rmse_mm": 1.4202,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.47469923776288,
+          "n_clusters": 1,
+          "hit": false,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.0524382404261181,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.04398934704747911,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.033979245109743775,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "radius_mm": 16.0,
+      "depth_mm": 0.0,
+      "seed_index": 2,
+      "seconds": 1.222,
+      "registration_ok": true,
+      "rotation_error_deg": 179.9824,
+      "registration_rmse_mm": 1.4434,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.15850858664707504,
+          "n_clusters": 3,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.05262191202130591,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.043346496464321795,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.034254752502525486,
+          "n_clusters": 2,
+          "hit": false,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "radius_mm": 16.0,
+      "depth_mm": 0.0,
+      "seed_index": 3,
+      "seconds": 1.1983,
+      "registration_ok": true,
+      "rotation_error_deg": 0.0282,
+      "registration_rmse_mm": 1.2561,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.04325466066672789,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.03241803655064744,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.026816052897419413,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.02038754706584627,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "size_mm": 16.0,
+      "radius_mm": 16.0,
+      "depth_mm": 0.0,
+      "seed_index": 4,
+      "seconds": 1.1962,
+      "registration_ok": true,
+      "rotation_error_deg": 0.1201,
+      "registration_rmse_mm": 1.2762,
+      "tolerances": {
+        "0.5": {
+          "fraction_out": 0.05537698594912297,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "1.0": {
+          "fraction_out": 0.03278537974102305,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "2.0": {
+          "fraction_out": 0.026907888695013316,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        },
+        "4.0": {
+          "fraction_out": 0.020663054458627973,
+          "n_clusters": 1,
+          "hit": true,
+          "false_alarm": false
+        }
+      }
+    }
+  ],
+  "seed": 0
+}
