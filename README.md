@@ -1,164 +1,136 @@
 # Multi-view reconstruction and 3D inspection
 
-Two public ETH3D training scenes, reconstructed on CPU, then compared with the laser scan. The dense step is a plane-sweep. The second pipeline fits MiDaS v2.1 small to the same poses and fuses the depth. A separate plate, with dents and holes of known size, is where the tolerance check is measured.
+The headline reconstruction is the ETH3D relief, twenty calibrated DSLR views, long edge 640. A plane-sweep is filled, per 64 px tile, with Depth Anything V2 small where a least-squares scale and shift land within 40 mm of the sweep, and a neighbor agrees. On the laser z-buffer for those cameras, voxel 10 mm:
 
-Every number below is from one run of this code: Python 3.12.3, NumPy 2.2.6, OpenCV 4.11.0, a 4-core Xeon, no GPU. Seed 0, set again before each configuration. I did not copy a table from a paper. The rows are `results/runs.jsonl`, the aggregates are `results/summary.json`, and the machine record is `results/environment.json`.
+| | Median accuracy | Median completeness | Chamfer | F at 20 mm | Points | s |
+| --- | --- | --- | --- | --- | --- | --- |
+| Relief, plane-sweep | 14.4 mm | 33.2 mm | 420.2 mm | 0.471 | 216589 | 17.67 |
+| Relief, sweep plus Depth Anything fill | 17.2 mm | 21.7 mm | 402.6 mm | 0.518 | 492724 | 25.05 |
+
+Precision at 20 mm is 0.563 and recall is 0.480. F at 10 mm is 0.270, at 50 mm is 0.720. The same-run pipes sweep, which is the previous headline, is kept below so the gain is on one cloud. Every new number is from `results/round2.json`. The first-round rows are still in `results/summary.json`. Python 3.12.3, NumPy 2.2.6, OpenCV 4.11.0, onnxruntime 1.23.2, a 4-core Xeon, no GPU. Seed 0.
 
 ## Problem
 
-ETH3D publishes undistorted images, a COLMAP calibration already in the laser frame, and the laser point cloud with a Meshlab alignment. I use two training scenes.
+ETH3D publishes undistorted images, a COLMAP calibration in the laser frame, and the laser with a Meshlab alignment. Distances below are millimetres. The files are metres.
 
-- **pipes**, DSLR, all 14 images. The calibration is one pinhole, 6220×4141, focal length 3430 px. I scale the long edge to 640 px (and, once, to 400).
-- **delivery_area**, the four-camera rig. I use only `images_rig_cam5_undistorted`, the widest of the four (917×521, focal length 539 px). There are 237 frames. A count of 10, 20, or 40 is an even sample along that trajectory, so 40 views are about 0.2 m apart and 10 views are about 1 m apart.
+Three training scenes are in the tables.
 
-The reference for a run is not the whole laser file. Each laser point is projected into the cameras of that run, and a z-buffer keeps the nearest point on each pixel of a 360 px grid. That drops points hidden behind a nearer surface. It is not the official ETH3D occlusion mask, and it still keeps laser points the images see but the reconstruction never fills. Both clouds are then averaged in voxels: 10 mm on pipes, 20 mm on delivery.
+- **relief**, DSLR, 20 of the images, long edge 640. This is the object-scale scene: a sculpture, with a public laser scan. I wanted a few DTU scans for this. The sample-set URL did not answer, the training archive is about 20 GB, and the scan9 archive that did download has images and cameras and no structured-light cloud. Relief is the laser scene I could actually score.
+- **pipes**, DSLR, all 14 images, long edge 640. This is the scene the first headline was measured on.
+- **delivery_area**, rig camera 5 only. Those rows are the first round and were not re-run.
 
-Accuracy is the mean nearest-neighbour distance from the reconstruction to that reference. Completeness is the mean the other way. The Chamfer distance I report is half the sum of those two means. The median of each directed distance is in the tables because the mean is pulled by the empty parts of the scene. F-score at a threshold τ is the harmonic mean of precision (reconstruction points within τ of the reference) and recall (reference points within τ of the reconstruction). Distances are millimetres. ETH3D stores metres.
+The reference for a run is a z-buffer of the laser in that run's cameras, on a 320 px grid, then a voxel average at 10 mm (20 mm on delivery). It is not the official ETH3D occlusion mask. Accuracy is the mean nearest-neighbour distance from the reconstruction to that reference. Completeness is the mean the other way. Chamfer is half the sum of the two means. The medians are in the tables because the mean is the empty tail. F-score at a threshold τ is the harmonic mean of precision and recall at τ.
 
 ## Method
 
-Intrinsics are the published PINHOLE model, scaled with the image. Two pose sources:
+The main rows use the ETH3D extrinsics. No similarity is applied. SfM is one pipes ablation: SIFT, essential matrix from the known intrinsics, incremental resection, and a similarity fit to the camera centers only.
 
-- **Calibrated.** The ETH3D extrinsics, which are already in the laser frame. No similarity is applied to the cloud.
-- **SfM.** SIFT or AKAZE, ratio test 0.75, essential matrix from the known intrinsics, then incremental resection and triangulation. The first pair fixes the gauge: identity pose, baseline length 1. A similarity is fit to the camera centers only, not to the laser surface, and applied to the cloud before the distances are measured. The median reprojection of the SfM points, the scale, the median rotation against the ETH3D poses, and the camera-center RMSE are stored on the row.
+The plane-sweep (Collins, 1996) tests fronto-parallel planes. Neighbors are the nearest cameras whose optical axes are within 40 degrees. Depths are spaced in inverse depth. A pixel is kept when the best NCC beats the runner-up by 0.02, and it is dropped unless it reprojects into the nearest neighbor within 2 px.
 
-Plane-sweep (Collins, 1996) tests fronto-parallel planes in the reference camera. Neighbors are the nearest cameras whose optical axes are within 40 degrees. Depths are spaced in inverse depth, with enough planes for about one pixel of disparity at the median baseline, capped at 48 (delivery) or 64 (pipes). A pixel is kept when the best NCC beats the runner-up by 0.02 and the depth reprojects into the nearest neighbor within 2 px. Surviving points are averaged in a voxel the size of the metric voxel above.
+Depth Anything V2 small is `models/depth_anything_v2_small.onnx`, sha256 `afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c`, run in onnxruntime on CPU. The long side is 518 px and both sides are multiples of 14. The output is relative depth. Each 64 px tile with at least 30 sweep pixels gets its own scale and shift onto the sweep. A tile is rejected when the median residual on those pixels is above 40 mm. A new pixel is kept only when at least one neighbor agrees within 2 px and 3% of depth. Sweep pixels are left as they are. The clouds are averaged in a 10 mm voxel. That is a voxel union. The sweep is not replaced by a volume average of the monocular depth.
 
-MiDaS v2.1 small is the ONNX file `model-small.onnx` from the v2.1 release, sha256 `2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58`. OpenCV DNN runs it at 256 px. Per view, a scale and a shift map the network output onto 1/z at the sparse triangulated points. Views with fewer than 15 anchors, or a non-positive scale, are dropped. The same voxel average is applied.
-
-The inspection of a real cloud is the pipes reconstruction in the laser frame: signed distance along the laser normal, normal pointed toward the nearest camera. A second check applies a known rigid motion to that cloud and asks FPFH RANSAC plus point-to-plane ICP to undo it. That check failed. The detection rates are from a different object, a 120×80×10 mm plate with an 8 mm boss, where the same registration does recover the pose.
+Registration is FPFH, then several RANSAC hypotheses at least 20 degrees apart, each refined by coarse-to-fine point-to-plane ICP. The plate also scores 180 degree turns about the target's principal axes, because a flip of the flat face still matches most of the points. When the inlier ratio is at least 0.45, the smaller 90th-percentile residual wins. Below that, the higher inlier ratio wins. One more start is the pose as given. Its first ICP threshold opens to the median gap between the clouds, and never past twice the RANSAC threshold.
 
 ## What I added
 
-The pieces are standard: incremental SfM, a plane-sweep, MiDaS scale-and-shift, Chamfer and F-score, FPFH, RANSAC, ICP. The measurements around them are this run.
+The pieces are standard. The measurements are this run.
 
-- The same views and the same poses for plane-sweep and for MiDaS, on pipes and on the rig.
-- Calibrated poses against estimated poses. The similarity uses camera centers, so a bad trajectory is visible as a bad scale rather than being hidden by fitting the cloud to the laser.
-- View count on one rig camera (10, 20, 40), long edge 320, 480, and 640, and SIFT against AKAZE.
-- A z-buffer of the laser as the reference, and both the mean and the median, because they disagree.
-- Synthetic dents, bumps, and holes of known size on a plate, five seeds, with the registration error recorded next to the detection.
-- The services: FastAPI, Gradio, a Streamlit desk, a log that always writes and a webhook that is optional, and a calculator that multiplies the measured seconds by numbers you type.
+- Calibrated poses for the scores. SfM is reported beside them, and a failed similarity stays out of the headline.
+- A per-tile scale and shift of Depth Anything onto the sweep, a geometric check on the new pixels, and the same geometric check the sweep already applies to its own pixels.
+- Relief, as an object with a laser scan, in millimetres.
+- The plate again, eight seeds, defects from 0.5 mm to 5 mm, after the registration change. Clean plates included.
+- The pipes cloud, rotated by 12 degrees and translated by (0.25, −0.15, 0.08) m, registered back to the z-buffer.
 
 ## Results
 
-### Pipes
+### Before and after
 
-Fourteen views. The 640 px block is the comparison. The 400 px row is the same calibrated sweep with a shorter edge.
+The previous headline is the calibrated pipes plane-sweep, 14 views, 640 px, from `results/summary.json`. The same configuration, run again for this round, reproduced that cloud: 49211 points, the same medians, the same F-score, 15.37 s.
 
-| Method | Poses | Median acc. | Median comp. | Chamfer | F at 20 mm | F at 50 mm | Points | s |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Plane-sweep | Calibrated | 18.4 | 152.0 | 279.0 | 0.217 | 0.392 | 49211 | 15.47 |
-| Plane-sweep | SfM | 97.9 | 773.4 | 749.1 | 0.021 | 0.098 | 29653 | 9.85 |
-| MiDaS | Calibrated | 144.5 | 59.9 | 173.6 | 0.088 | 0.232 | 386322 | 4.00 |
-| MiDaS | SfM | 136.3 | 387.4 | 608.8 | 0.055 | 0.143 | 182301 | 3.76 |
-| Plane-sweep, 400 px | Calibrated | 27.0 | 163.5 | 322.2 | 0.149 | 0.350 | 25159 | 5.48 |
-
-At 20 mm the calibrated sweep has precision 0.523 and recall 0.137. MiDaS with the same poses has precision 0.059 and recall 0.172. MiDaS returns 386322 points against 49211, so more of the laser surface is within range of some point, and the median completeness is 59.9 mm against 152.0. Those points are in the wrong place: the median accuracy is 144.5 mm against 18.4. The mean Chamfer goes the other way (173.6 mm for MiDaS, 279.0 mm for the sweep) because completeness dominates the mean. I would not pick MiDaS from the Chamfer column. The F-score at 20 mm and the median accuracy both pick the sweep.
-
-SfM registered 7 of the 14 pipes cameras. Median reprojection was 0.261 px. The similarity that maps those seven centers onto the ETH3D centers has scale 0.236, median rotation 5.3 degrees, and center RMSE 18.1 mm. After that map the dense cloud is still at 97.9 mm median accuracy. Matching the centers did not make the surface right.
-
-![Median accuracy and median completeness on pipes](assets/pipes_comparison.png)
-
-![F-score at 20 mm on pipes](assets/pipes_fscore.png)
-
-One pipes frame, the plane-sweep depth, and the fused cloud projected back into that camera.
-
-![Input, plane-sweep depth, and the reconstruction](assets/pipes_sweep.png)
-
-The same frame with MiDaS instead of the sweep.
-
-![Input, MiDaS metric depth, and the sweep cloud](assets/pipes_midas.png)
-
-### Delivery rig
-
-Calibrated plane-sweep, camera 5, long edge 480 unless the row says otherwise.
-
-| Views | Edge | Median acc. | Median comp. | Chamfer | F at 100 mm | s |
+| Cloud | Median acc. | Median comp. | Chamfer | F at 20 mm | Recall at 20 mm | Points |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 | 480 | 82.4 | 330.5 | 668.6 | 0.224 | 4.47 |
-| 20 | 480 | 63.9 | 129.2 | 496.3 | 0.497 | 9.76 |
-| 40 | 480 | 69.5 | 72.8 | 412.9 | 0.597 | 16.74 |
-| 20 | 320 | 63.7 | 156.1 | 512.4 | 0.452 | 5.26 |
-| 20 | 640 | 73.4 | 125.9 | 492.8 | 0.491 | 15.65 |
+| Pipes sweep, previous headline | 18.4 | 152.0 | 279.0 | 0.217 | 0.137 | 49211 |
+| Pipes sweep, this run | 18.4 | 152.0 | 279.0 | 0.217 | 0.137 | 49211 |
+| Pipes, sweep plus Depth Anything fill | 16.4 | 151.7 | 249.8 | 0.314 | 0.217 | 150429 |
+| Relief sweep | 14.4 | 33.2 | 420.2 | 0.471 | 0.375 | 216589 |
+| Relief, sweep plus Depth Anything fill | 17.2 | 21.7 | 402.6 | 0.518 | 0.480 | 492724 |
 
-Going from 10 views to 40 does not tighten the median accuracy (82.4, 63.9, 69.5 mm). It does fill the scene: median completeness goes 330.5, 129.2, 72.8 mm, and the F-score at 100 mm goes 0.224, 0.497, 0.597. The rig baseline at one timestamp is 1.6 cm or 6 cm. Along the trajectory the 40-view spacing is about 0.2 m, and a lot of the surface is many metres away, so a one-pixel depth step is already centimetres. 64 mm is in that range. Raising the long edge from 320 to 640 does not buy it: median accuracy is 63.7, 63.9, and 73.4 mm.
+On pipes the F-score at 20 mm goes from 0.217 to 0.314, and the median accuracy from 18.4 mm to 16.4 mm. The median completeness stays at 152 mm. The recall at 20 mm goes from 0.137 to 0.217, which is where the F-score comes from. The Chamfer mean falls from 279.0 mm to 249.8 mm because the mean accuracy falls from 108.9 mm to 64.0 mm. The mean completeness goes from 449.1 mm to 435.7 mm.
 
-MiDaS with the 20 calibrated views is not in that range. Median accuracy 628.8 mm, median completeness 320.9 mm, Chamfer 1134.2 mm, F-score at 100 mm 0.126, 1.95 s. The rig images are 480 px wide and the network sees a 256 px canvas. The scale-and-shift fit does not turn that into a metric room.
+On relief the fill is the row I would ship. Median completeness goes from 33.2 mm to 21.7 mm. The median accuracy goes from 14.4 mm to 17.2 mm: the added points sit a little farther from the laser than the sweep points. The Chamfer mean stays near 400 mm because the mean completeness is still the unseen part of the z-buffer.
 
-![More views fill the delivery scene; the median accuracy stays near 70 mm](assets/views_ablation.png)
+![Relief input and the fused depth](assets/fused_depth.png)
 
-![Long edge on the 20-view calibrated sweep](assets/resolution.png)
+![Relief cloud](assets/turntable.gif)
 
-The delivery frame with the most accepted depth, and the cloud from that camera.
+![Signed distance to the relief laser, ±50 mm](assets/heatmap.gif)
 
-![Delivery input, depth, and reconstruction](assets/delivery_sweep.png)
+`assets/reconstruction.ply` is 120000 of the 492724 relief points, 2.2 MB, positions in metres, `deviation` the signed distance in metres. On that decimated file the median absolute deviation is 15.1 mm, the RMSE is 151.0 mm, the fraction beyond 20 mm is 0.395, and the fraction beyond 50 mm is 0.141. [docs/viewer.html](docs/viewer.html) loads it with three.js. From the repo root, `python -m http.server` and open `docs/viewer.html`.
 
-### Where SfM lost the trajectory
+### Pipes, same poses, denser cloud
 
-Reprojection inside the SfM model is under a third of a pixel. The failure is the similarity to the ETH3D camera centers.
+Fourteen views, calibrated, 640 px, voxel 10 mm.
 
-| Scene | Views | Feature | Registered | Reproj. px | Scale | Rotation deg | Center RMSE mm | Median acc. mm |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Delivery | 10 | SIFT | 3/10 | 0.115 | 1.127 | 7.3 | 9.9 | 856.8 |
-| Delivery | 20 | SIFT | 20/20 | 0.251 | 0.412 | 5.7 | 685.8 | 1029.1 |
-| Delivery | 40 | SIFT | 40/40 | 0.310 | 0.006 | 164.2 | 2173.7 | 34933.7 |
-| Delivery | 20 | AKAZE | 9/20 | 0.333 | 0.706 | 153.3 | 778.9 | 5233.6 |
-| Pipes | 14 | SIFT | 7/14 | 0.261 | 0.236 | 5.3 | 18.1 | 97.9 |
+| Method | Median acc. | Median comp. | Chamfer | F at 20 mm | F at 50 mm | Points | s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Plane-sweep | 18.4 | 152.0 | 279.0 | 0.217 | 0.392 | 49211 | 15.37 |
+| Sweep plus Depth Anything fill | 16.4 | 151.7 | 249.8 | 0.314 | 0.426 | 150429 | 19.67 |
 
-The 40-view delivery scale is 0.006 and the rotation is 164 degrees. The 34933.7 mm median is the distance after that fit. It is not a depth error of 35 m on a cloud that was already in the laser frame. AKAZE on the 20-view trajectory also flips (153 degrees) and registers 9 of 20 cameras. I would not use either row as a reconstruction of the room.
+At 20 mm the fill has precision 0.566 and recall 0.217. The sweep has precision 0.523 and recall 0.137. The fill kept 490845 hole pixels before the voxel average. Tiles whose sweep residual exceeded 40 mm were not used, so the blank wall, which has no sweep anchors, stays empty. That is why the completeness median does not move.
 
-![SIFT against AKAZE on the 20-view delivery trajectory, after the similarity](assets/features.png)
+### Where SfM stands, on the same pipes images
 
-### A box with known faces
+Seed reset, 64 depth planes, the same sweep. Seven of fourteen cameras registered. Median reprojection 0.261 px. The similarity on the camera centers has scale 0.236, median rotation 5.3 degrees, and center RMSE 18.1 mm. After that map the dense cloud has median accuracy 97.9 mm, median completeness 773.4 mm, Chamfer 749.1 mm, and F at 20 mm of 0.021. 29653 points, 9.99 s. This is the same failure as the first-round SfM row. Reprojection inside the model is a fraction of a pixel. The similarity to the ETH3D centers is not a reconstruction, so those poses are not in the headline.
 
-Six cameras around a textured box about 0.8 m wide, true poses, the same plane-sweep. Median accuracy 3.87 mm. Median completeness 150.1 mm. Chamfer 98.3 mm. F-score 0.209 at 5 mm and 0.301 at 10 mm. 16327 points, 0.89 s. The completeness median is the back of the box, which none of the six cameras sees. The points that were produced sit a few millimetres off the faces they came from. That is the same code as the ETH3D rows, on a scene where a pixel is a small distance.
-
-### Inspection
-
-On the calibrated pipes sweep, signed distance to the laser, normals toward the cameras: median absolute deviation 12.1 mm, RMSE 212.3 mm. The fraction beyond 20 mm is 0.346, beyond 50 mm is 0.208, beyond 100 mm is 0.149. The 50 mm rule wrote an alert to the log. The RMSE is the tail, the same tail as the mean accuracy. The heatmap uses that signed distance, saturated at 50 mm.
-
-I then rotated that cloud by 12 degrees and translated it by (0.25, −0.15, 0.08) m, and ran FPFH RANSAC and point-to-plane ICP against the laser surface. The recovered rotation was 176.5 degrees off the perturbation, the RMSE was 0.753 m, and the inlier ratio was 0.125. That took 0.92 s. It did not undo the motion. A partial cloud of the pipes against the full laser scan is not a registration this FPFH radius could solve. The plate, below, is the case where the same function does solve it.
-
-![Calibrated pipes cloud](assets/turntable.gif)
-
-![Signed distance to the laser, blue inside, red outside, ±50 mm](assets/heatmap.gif)
-
-`assets/reconstruction.ply` is that cloud: 49211 points, 914 KB, positions in metres, `deviation` the signed distance in metres. [docs/viewer.html](docs/viewer.html) loads it with three.js, PLYLoader, and orbit controls, and switches between the photo color and the deviation. From the repo root, `python -m http.server` and open `docs/viewer.html`.
+The first-round delivery trajectory is the same kind of failure, and it was not re-run. At 40 views the fitted scale in `results/summary.json` is 0.006 and the rotation is 164 degrees. The median of 34934 mm is the cloud after that fit.
 
 ### Plate, known defects
 
-The plate is 120×80×10 mm with a boss of radius 8 mm, sampled at 1.5 mm. A trial adds Gaussian noise of 0.15 mm, a random rotation within ±20 degrees, and a translation within ±12 mm, then runs the same RANSAC and ICP back to the clean plate. Five seeds. A hit is an out-of-tolerance cluster whose centroid lands within the defect radius plus 4 mm. Seventy trials. Median time 1.20 s.
+The plate is 120×80×10 mm with a boss of radius 8 mm, sampled at 1.5 mm. A trial adds Gaussian noise of 0.15 mm, a rotation within ±20 degrees, and a translation within ±12 mm, then the multi-hypothesis registration, with the symmetry turns on. Eight seeds. Sizes 0.5, 1, 2, 3, and 5 mm. A hit is a cluster whose centroid lands within the defect radius plus 4 mm. Dent and bump radius is `max(3 mm, 2 × depth)`. Missing radius is the size itself. 128 trials. Median time 3.13 s.
 
-Dents and bumps, hits out of 5:
+Clean plates, no defect: rotation error 0.013, 0.018, 0.037, 0.130, 0.078, 0.048, 0.022, and 0.165 degrees. Zero clusters at 0.5, 1, 2, and 4 mm. The first round, five seeds, had two flips of 179.98 and 179.95 degrees, and those two raised a cluster at every tolerance (`results/defects.json`).
+
+Hits out of 8:
 
 | Kind | Size mm | 0.5 mm tol | 1 mm | 2 mm | 4 mm |
 | --- | --- | --- | --- | --- | --- |
-| Dent | 0.5 | 1 | 1 | 0 | 0 |
+| Dent | 0.5 | 0 | 0 | 0 | 0 |
 | Dent | 1 | 0 | 0 | 0 | 0 |
-| Dent | 2 | 1 | 0 | 0 | 0 |
-| Dent | 4 | 5 | 5 | 5 | 2 |
-| Dent | 8 | 5 | 5 | 5 | 5 |
+| Dent | 2 | 0 | 0 | 0 | 0 |
+| Dent | 3 | 8 | 8 | 0 | 0 |
+| Dent | 5 | 8 | 8 | 8 | 6 |
+| Bump | 0.5 | 0 | 0 | 0 | 0 |
 | Bump | 1 | 0 | 0 | 0 | 0 |
-| Bump | 4 | 4 | 4 | 4 | 0 |
-| Bump | 8 | 5 | 5 | 5 | 5 |
+| Bump | 2 | 3 | 0 | 0 | 0 |
+| Bump | 3 | 8 | 8 | 0 | 0 |
+| Bump | 5 | 8 | 8 | 8 | 4 |
+| Missing | 0.5 | 0 | 0 | 0 | 0 |
+| Missing | 1 | 0 | 0 | 0 | 0 |
+| Missing | 2 | 0 | 0 | 0 | 0 |
+| Missing | 3 | 7 | 7 | 0 | 0 |
+| Missing | 5 | 8 | 8 | 8 | 0 |
 
-Missing material, by the radius of the hole:
+A 5 mm dent is 8/8 at a 2 mm tolerance and 6/8 at 4 mm. A 3 mm dent is 8/8 at 1 mm and 0/8 at 2 mm. Defects of 2 mm and under are not detected, except 3 of 8 bumps of 2 mm at the 0.5 mm tolerance. The noise is 0.15 mm. The clean-plate rotation is under 0.2 degrees. The miss is the depth of the lobe against the tolerance, and the cluster size, not a flipped pose.
 
-| Radius mm | 0.5 mm tol | 1 mm | 2 mm | 4 mm |
-| --- | --- | --- | --- | --- |
-| 4 | 2 | 2 | 1 | 0 |
-| 8 | 4 | 4 | 4 | 4 |
-| 16 | 4 | 3 | 3 | 3 |
+![Dent detection against depth and tolerance, eight seeds](assets/defect_detection.png)
 
-A 4 mm dent is 5/5 at a 2 mm tolerance and 2/5 at a 4 mm tolerance, which is the depth of the dent, so the cosine lobe is only partly past the threshold. A 1 mm dent is not detected. The noise is 0.15 mm and the registration residual on a successful plate trial is a few tenths of a millimetre, so 1 mm is the wrong side of that floor.
+### Pipes, a known 12 degree motion
 
-Clean plates, no defect: 2 of 5 raised a cluster at every tolerance, including 4 mm. Those two registrations had rotation error 179.98 and 179.95 degrees. The other three had rotation error 0.07, 0.01, and 0.07 degrees, and none of them raised a cluster at 2 mm. The false alarms are flipped registrations, not a threshold sitting on the noise.
+The fused pipes cloud was rotated by 12 degrees about a random axis (seed 0) and translated by (0.25, −0.15, 0.08) m, then registered to the z-buffer of the laser in those cameras. Voxel 50 mm, FPFH radius 200 mm, RANSAC threshold 150 mm, fine threshold 40 mm. Seven hypotheses, 4.55 s.
 
-![Dent detection against depth and tolerance](assets/defect_detection.png)
+Recovered rotation error 0.141 degrees. Recovered translation error 15.6 mm. RMSE 0.098 m. Inlier ratio 0.421 at 40 mm. The 90th percentile residual is 0.715 m. The registrar's own flag stays false, because that flag requires an inlier ratio of at least 0.45. The first round, on the sweep against the laser surface, reported a rotation error of 176.5 degrees, RMSE 0.753 m, and inlier ratio 0.125, and its flag was true because the old threshold was 0.05 (`results/summary.json`).
+
+The hypothesis that recovered this motion is the coarse-to-fine ICP from the perturbed pose. The FPFH hypotheses are scored as well. On this repetitive pipe run they are not the ones that landed.
+
+## First round, still in summary.json
+
+Delivery, calibrated plane-sweep, camera 5. Median accuracy stays near 70 mm as the view count goes from 10 to 40. Median completeness goes 330.5, 129.2, 72.8 mm, and F at 100 mm goes 0.224, 0.497, 0.597. MiDaS v2.1 small with a single scale and shift, 20 calibrated views, has median accuracy 628.8 mm. Those rows were not recomputed. The figures `assets/views_ablation.png`, `assets/resolution.png`, `assets/features.png`, `assets/pipes_comparison.png`, and `assets/pipes_midas.png` are that run.
+
+A textured box with true poses, six cameras, the same sweep: median accuracy 3.87 mm, median completeness 150.1 mm, F at 5 mm of 0.209, 0.89 s. The completeness median is the back of the box.
 
 ## Running it
 
-`make demo` builds a four-view box with known poses, writes `outputs/demo/turntable.gif`, and prints the point count and the time. It does not read ETH3D and it does not write `results/`.
+`make demo` builds a four-view box with known poses and writes `outputs/demo/turntable.gif`. It does not read ETH3D and it does not write `results/`.
 
 ```bash
 python -m venv .venv
@@ -167,7 +139,7 @@ pip install -r requirements.txt
 make demo
 ```
 
-The tables above are `python -m recon3d.evaluate` after the four ETH3D archives are unpacked under `data/eth3d/raw/` (`scripts/download_eth3d.py` fetches them) and `models/midas_v21_small.onnx` is the v2.1 small model. That command is the one that wrote `results/`.
+`python -m recon3d.evaluate` is the first-round grid. `python -m recon3d.round2` is the run that wrote `results/round2.json` and refreshed `assets/turntable.gif`, `assets/heatmap.gif`, `assets/reconstruction.ply`, `assets/fused_depth.png`, and `assets/defect_detection.png`. It expects the ETH3D training archives unpacked under `data/eth3d/raw/` and the Depth Anything file at `models/depth_anything_v2_small.onnx`. Neither file is in the repository.
 
 ```bash
 docker compose up --build
@@ -176,13 +148,11 @@ curl -s localhost:8000/health
 
 The API is on port 8000, Gradio on 7860, Streamlit on 8501.
 
-`POST /reconstruct` takes a zip of images. It keeps at most 6, scales the long edge to 320, and uses a pinhole prior (focal length 1.2 times the long edge, or `focal_px` if you pass one). The JSON has the registration count, the median reprojection, the timings, and a base64 PLY. There is no laser in the request, so it does not return a Chamfer distance.
+`POST /reconstruct` takes a zip of images, keeps at most 6, scales the long edge to 320, and uses a pinhole prior. The JSON has the registration count, the median reprojection, the timings, and a base64 PLY. There is no laser in the request, so there is no Chamfer distance.
 
-`POST /inspect` takes two PLY files and a tolerance in the same unit as the coordinates. It runs RANSAC, ICP, and the signed distance. If the out-of-tolerance fraction exceeds `max_fraction` (default 0.02) or a cluster is found, it appends a JSON line to `INSPECT_ALERT_LOG` (default `data/qc/alerts.jsonl`). If `INSPECT_WEBHOOK_URL` is set, it also POSTs the event. A dead webhook is recorded and does not drop the log line.
+`POST /inspect` takes two PLY files and a tolerance in the same unit as the coordinates. If the out-of-tolerance fraction exceeds `max_fraction` (default 0.02) or a cluster is found, it appends a JSON line to `INSPECT_ALERT_LOG`. If `INSPECT_WEBHOOK_URL` is set, it also POSTs the event.
 
-`GET /savings` multiplies the measured seconds by the query arguments. The response has `not_a_measurement: true`.
-
-Without Docker:
+`GET /savings` multiplies two wall-clock times from `results/summary.json` by the query arguments. The response has `not_a_measurement: true`. Those times are 9.85 s and 1.20 s: the median of the first-round pipes sweeps, and the median of the first-round plate trials. The round-2 plate median is 3.13 s and is not what the calculator reads.
 
 ```bash
 PYTHONPATH=src python -m uvicorn recon3d.api:app --port 8000
@@ -192,35 +162,25 @@ PYTHONPATH=src python -m streamlit run dashboard/app.py
 
 ```mermaid
 flowchart LR
-  images[Images] --> feats[SIFT or AKAZE]
+  images[Images] --> feats[SIFT]
   images --> calib[ETH3D poses]
   feats --> sfm[Incremental SfM]
   calib --> sweep[Plane-sweep]
   sfm --> sweep
-  calib --> midas[MiDaS small]
-  sfm --> midas
-  midas --> fuse[Scale and shift]
-  sweep --> laser[Laser z-buffer]
-  fuse --> laser
-  laser --> inspect[RANSAC ICP and tolerance]
+  calib --> da[Depth Anything V2 small]
+  da --> tiles[Per-tile scale and shift]
+  sweep --> tiles
+  tiles --> union[Voxel union]
+  union --> laser[Laser z-buffer]
+  laser --> inspect[FPFH RANSAC ICP and tolerance]
   inspect --> log[Alert log]
-  laser --> api[FastAPI]
-  api --> demo[Gradio]
-  laser --> desk[Streamlit]
-  desk --> calc["Calculator, not a measurement"]
 ```
 
 ![The same layout as boxes](assets/architecture.png)
 
-### Calculator
-
-`GET /savings` and the bottom of the dashboard multiply two measured times by numbers you type: parts per shift, shifts per year, minutes a person would spend on a part, a wage, and an alert rate you assume. The response is marked `not_a_measurement`.
-
-If `results/summary.json` is the file from this run, the two measured times are 9.85 s and 1.20 s. 9.85 s is the median wall time of the three pipes plane-sweep runs (14 views, the 640 px calibrated sweep, the 640 px SfM sweep, and the 400 px calibrated sweep). 1.20 s is the median of the 70 plate trials, registration included. The dollar figure is those two numbers times the wage and the volume you typed. The other defaults on the form are examples.
-
 ## Tests
 
-GitHub Actions runs ruff and pytest. The tests build a box, a plate, and a three-image zip. They do not download ETH3D and they do not load MiDaS.
+GitHub Actions runs ruff and pytest. The tests build a box, a plate, and a three-image zip. They do not download ETH3D, MiDaS, or Depth Anything, and they do not import onnxruntime.
 
 ```bash
 pip install -r requirements-ci.txt
@@ -232,43 +192,48 @@ pytest
 
 ```
 src/recon3d/sfm.py        incremental SfM, known intrinsics
-src/recon3d/mvs.py        plane-sweep
+src/recon3d/mvs.py        plane-sweep and the geometric check
+src/recon3d/fusion.py     per-tile Depth Anything fill, voxel union
 src/recon3d/mono.py       MiDaS v2.1 small and the scale-shift
 src/recon3d/metrics.py    accuracy, completeness, Chamfer, F-score
-src/recon3d/register.py   FPFH, RANSAC, point-to-plane ICP
+src/recon3d/register.py   FPFH, multi-hypothesis RANSAC, coarse-to-fine ICP
 src/recon3d/inspect.py    signed distance and clusters
 src/recon3d/defects.py    the plate and the dents
-src/recon3d/evaluate.py   the run that wrote results/
+src/recon3d/round2.py     the run that wrote results/round2.json
+src/recon3d/evaluate.py   the first-round grid
 src/recon3d/api.py        FastAPI
 app.py                    Gradio
 dashboard/app.py          Streamlit
 docs/viewer.html          three.js viewer
-results/                  rows, summary, the plate trials
+results/                  both rounds
 assets/                   figures, the GIF, the PLY
 ```
 
 ## Limitations
 
-The calibrated pipes sweep is the best row I have: median accuracy 18.4 mm, and recall 0.137 at 20 mm. Most of the laser surface that projects into the fourteen images is not within 20 mm of a reconstructed point. The sweep is fronto-parallel, the depth planes are capped, and textureless pipe and the orange wall drop out. That is a sparse cloud with a usable median, not a complete model.
+The relief fill is the best row I have on an object with a laser scan: median accuracy 17.2 mm, median completeness 21.7 mm, F at 20 mm of 0.518. F at 10 mm is 0.270. A lot of the decimated cloud is still outside 20 mm, which is the 0.395 fraction on the PLY.
 
-MiDaS is denser and less accurate. The Chamfer mean rewards the density. I kept the median and the F-score in the table so that trade is visible. The network is the small 2019 model, run at 256 px, aligned with an affine fit to triangulated points. It is not Depth Anything, and it is not a fine-tuned metric depth model.
+On pipes the fill improves the F-score and the median accuracy, and it does not improve the completeness median. The z-buffer still contains the orange wall and the floor. Those tiles have too few sweep anchors, or the fit misses 40 mm, so they are left empty. Recall at 20 mm is the completeness number that moved.
 
-SfM on the delivery trajectory produces a model whose own reprojection is a fraction of a pixel and whose similarity to the rig path is not a reconstruction. At 40 views the fitted scale is 0.006. I am not claiming a 35 m error for a cloud in the laser frame. The 10-view case only registered 3 cameras, and a 7 degree rotation error at a range of several metres is most of the 857 mm median. Pipes SfM registered half the cameras and landed at 98 mm median after a similarity that did fit the centers to 18 mm. The shape was still wrong.
+The Chamfer means stay large on both scenes. I would not pick a method from the Chamfer column alone. The medians and the F-score are the numbers I use.
 
-Global registration of the pipes cloud to the laser did not recover a 12 degree perturbation. The plate did, except for two seeds out of five on the clean plate, which flipped by 180 degrees and then looked like defects. A tolerance check on a failed registration is a false alarm. The detection table includes those seeds.
+SfM on pipes still registers 7 of 14 cameras and lands at 97.9 mm median accuracy after a similarity of scale 0.236. I am not using estimated poses for the headline.
 
-The z-buffer is not ETH3D's occlusion mask. Completeness here is harsher than the official benchmark where occluded laser points are removed, and it is also not the same sampling. I would not put these F-scores on the ETH3D leaderboard.
+The pipes registration recovered a 12 degree and 0.30 m motion to 0.14 degrees and 16 mm, and the inlier ratio at 40 mm is 0.421, so the success flag is false. The 90th percentile of 0.715 m is the tail of the fused cloud, the same tail as the completeness median. FPFH on this scene is scored and is not the hypothesis that recovered the pose.
 
-`make demo` is a synthetic box. It is not a rerun of the tables.
+The plate no longer flips. Defects at 2 mm and below are mostly invisible to the cluster test. A tolerance check can only report a lobe that clears the threshold on enough points.
+
+The z-buffer is not ETH3D's occlusion mask. I would not put these F-scores on the ETH3D leaderboard. DTU is not in the tables. `make demo` is a synthetic box.
 
 ## References
 
-- Robert T. Collins. A space-sweep approach to true multi-image matching. CVPR 1996. The plane-sweep. https://doi.org/10.1109/CVPR.1996.517097
+- Robert T. Collins. A space-sweep approach to true multi-image matching. CVPR 1996. https://doi.org/10.1109/CVPR.1996.517097
 - Thomas Schöps, Johannes L. Schönberger, Silvano Galliani, Torsten Sattler, Konrad Schindler, Marc Pollefeys, Andreas Geiger. A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos. CVPR 2017. ETH3D. https://www.eth3d.net
-- Johannes L. Schönberger, Jan-Michael Frahm. Structure-from-Motion Revisited. CVPR 2016. The pose file format, and the incremental SfM this is a smaller version of. https://demuc.de/papers/schoenberger2016sfm.pdf
-- René Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, Vladlen Koltun. Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer. TPAMI 2022. MiDaS. The small v2.1 weights are the ones hashed above. https://github.com/isl-org/MiDaS
+- Johannes L. Schönberger, Jan-Michael Frahm. Structure-from-Motion Revisited. CVPR 2016. https://demuc.de/papers/schoenberger2016sfm.pdf
+- René Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, Vladlen Koltun. Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer. TPAMI 2022. MiDaS. https://github.com/isl-org/MiDaS
+- Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao. Depth Anything V2. NeurIPS 2024. The small ONNX hashed above. https://github.com/DepthAnything/Depth-Anything-V2
 - Radu Bogdan Rusu, Nico Blodow, Michael Beetz. Fast Point Feature Histograms (FPFH) for 3D Registration. ICRA 2009.
-- P. J. Besl, N. D. McKay. A method for registration of 3-D shapes. IEEE TPAMI, 1992. The ICP step.
-- Richard Hartley, Andrew Zisserman. Multiple View Geometry in Computer Vision. Cambridge, 2004. The essential matrix and the triangulation.
+- P. J. Besl, N. D. McKay. A method for registration of 3-D shapes. IEEE TPAMI, 1992.
+- Richard Hartley, Andrew Zisserman. Multiple View Geometry in Computer Vision. Cambridge, 2004.
 
-ETH3D and the MiDaS weights stay under their own terms and are not in this repository. The code is MIT.
+ETH3D, the MiDaS weights, and the Depth Anything weights stay under their own terms and are not in this repository. The code is MIT.

@@ -187,9 +187,9 @@ def architecture_png(path: Path) -> None:
         (22, 34, 18, 10, "SIFT or AKAZE"),
         (22, 18, 18, 10, "Known rig poses"),
         (44, 34, 20, 10, "Incremental SfM"),
-        (44, 18, 20, 10, "MiDaS small"),
+        (44, 18, 20, 10, "Depth Anything"),
         (68, 34, 20, 10, "Plane-sweep MVS"),
-        (68, 18, 20, 10, "Scale-shift fuse"),
+        (68, 18, 20, 10, "Tile scale-shift"),
         (92, 26, 18, 12, "Laser compare"),
         (44, 2, 44, 10, "RANSAC + ICP  ·  deviation  ·  tolerance alert"),
     ]

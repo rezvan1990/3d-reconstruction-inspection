@@ -83,6 +83,7 @@ def plane_sweep(
     n_neighbors: int = 3,
     window: int = 5,
     min_ncc: float = 0.25,
+    unique_margin: float = 0.02,
     pixel_thresh: float = 2.0,
     stride: int = 2,
     voxel: float = 0.01,
@@ -117,6 +118,7 @@ def plane_sweep(
                 depths_here,
                 window,
                 min_ncc,
+                unique_margin,
             )
         )
     _enforce_consistency(depth_maps, rotations, translations, k_matrices, neighbors, pixel_thresh)
@@ -178,7 +180,7 @@ def _pick(order, distance, angle, valid, i, k, max_angle) -> list[int]:
     return picked
 
 
-def _sweep_one(index, grays, rotations, translations, k_matrices, neighbor_ids, span, n_depths, window, min_ncc):
+def _sweep_one(index, grays, rotations, translations, k_matrices, neighbor_ids, span, n_depths, window, min_ncc, unique_margin):
     ref = grays[index]
     height, width = ref.shape
     near, far = span
@@ -222,7 +224,9 @@ def _sweep_one(index, grays, rotations, translations, k_matrices, neighbor_ids, 
     depth_map = np.full((height, width), np.nan, dtype=np.float32)
     # A unique minimum: the runner-up has to be clearly worse. This drops
     # textureless pixels whose cost is flat across depth.
-    keep = (best_cost < (1.0 - min_ncc)) & (second > best_cost + 0.02)
+    keep = best_cost < (1.0 - min_ncc)
+    if unique_margin > 0:
+        keep &= second > best_cost + unique_margin
     depth_map[keep] = (1.0 / np.maximum(inv_map[keep], 1e-6)).astype(np.float32)
     return depth_map
 
@@ -296,6 +300,72 @@ def _enforce_consistency(depth_maps, rotations, translations, k_matrices, neighb
         drop_y = ys[~agree]
         drop_x = xs[~agree]
         depth[drop_y, drop_x] = np.nan
+
+
+def geometric_support(
+    depth_maps: list[np.ndarray],
+    rotations: list[np.ndarray | None],
+    translations: list[np.ndarray | None],
+    k_matrices: list[np.ndarray],
+    neighbors: list[list[int]],
+    pixel_thresh: float = 2.0,
+    rel_thresh: float = 0.02,
+) -> list[np.ndarray]:
+    """How many neighbors reproject each depth pixel within the thresholds.
+
+    A neighbor agrees when the back-projected pixel error is below pixel_thresh
+    and the relative depth error is below rel_thresh. Support is zero where
+    the depth is missing.
+    """
+    support: list[np.ndarray] = []
+    for index, depth in enumerate(depth_maps):
+        counts = np.zeros(depth.shape, dtype=np.int16)
+        if rotations[index] is None or not neighbors[index]:
+            support.append(counts)
+            continue
+        valid = np.isfinite(depth)
+        ys, xs = np.where(valid)
+        if len(xs) == 0:
+            support.append(counts)
+            continue
+        world = _unproject(xs, ys, depth[ys, xs], k_matrices[index], rotations[index], translations[index])
+        agree = np.zeros(len(xs), dtype=np.int16)
+        for nbr in neighbors[index][:4]:
+            if rotations[nbr] is None or not np.isfinite(depth_maps[nbr]).any():
+                continue
+            pixels, z_expected = _project_indexed(world, rotations[nbr], translations[nbr], k_matrices[nbr])
+            height, width = depth_maps[nbr].shape
+            inside = (
+                (z_expected > 0)
+                & (pixels[:, 0] >= 0)
+                & (pixels[:, 0] < width - 1)
+                & (pixels[:, 1] >= 0)
+                & (pixels[:, 1] < height - 1)
+            )
+            sampled = np.zeros(len(xs), dtype=np.float32)
+            if int(inside.sum()) > 0:
+                nbr_depth = np.nan_to_num(depth_maps[nbr], nan=0.0).astype(np.float32)
+                sampled[inside] = _remap_samples(nbr_depth, pixels[inside, 0], pixels[inside, 1])
+            use = inside & (sampled > 0)
+            if int(use.sum()) == 0:
+                continue
+            back = _unproject(
+                pixels[use, 0],
+                pixels[use, 1],
+                sampled[use],
+                k_matrices[nbr],
+                rotations[nbr],
+                translations[nbr],
+            )
+            back_pix, back_z = _project_indexed(back, rotations[index], translations[index], k_matrices[index])
+            err = np.linalg.norm(back_pix - np.stack([xs[use], ys[use]], axis=1), axis=1)
+            relative = np.abs(z_expected[use] - sampled[use]) / np.maximum(z_expected[use], 1e-6)
+            good = np.zeros(len(xs), dtype=bool)
+            good[use] = (back_z > 0) & (err < pixel_thresh) & (relative < rel_thresh)
+            agree += good.astype(np.int16)
+        counts[ys, xs] = agree
+        support.append(counts)
+    return support
 
 
 def _remap_samples(image: np.ndarray, xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
